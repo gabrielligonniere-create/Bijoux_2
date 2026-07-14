@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maison Brut | Haute Joaillerie Organique & Sculpturale</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Syne:wght@500;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --light: #F5F3EE;
+            --dark: #121311;
+            --accent: #B88E62;
+        }
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        .font-display {
+            font-family: 'Syne', sans-serif;
+        }
+
+        .font-serif-luxury {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .theme-transition {
+            transition: background-color 1s cubic-bezier(0.4, 0, 0.2, 1), color 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .text-outline {
+            color: transparent;
+            -webkit-text-stroke: 1px var(--dark);
+        }
+        .dark .text-outline {
+            -webkit-text-stroke: 1px var(--light);
+        }
+
+        /* Responsive text-outline: thinner stroke on small screens */
+        @media (max-width: 640px) {
+            .text-outline {
+                -webkit-text-stroke: 0.5px var(--dark);
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--light);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 3px;
+        }
+
+        .custom-cursor {
+            width: 20px;
+            height: 20px;
+            border: 1px solid var(--accent);
+            border-radius: 50%;
+            position: fixed;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 100;
+            transition: width 0.3s, height 0.3s, background-color 0.3s;
+            display: none;
+        }
+        @media (min-width: 1024px) {
+            .custom-cursor { display: block; }
+        }
+
+        /* Mobile menu overlay */
+        #mobile-menu {
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Hamburger animation */
+        #line1, #line2 {
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        /* Material image transition */
+        #material-display-img {
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        /* Hero background text responsive sizing */
+        .hero-bg-text {
+            font-size: 20vw;
+            line-height: 1;
+        }
+        @media (max-width: 640px) {
+            .hero-bg-text {
+                font-size: 30vw;
+            }
+        }
+
+        /* Ensure images don't overflow */
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* Fix select styling on mobile */
+        select {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M6 9l6 6 6-6'/%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 0.5rem center;
+            background-size: 1.2em;
+            padding-right: 2rem;
+        }
+
+        /* Touch-friendly button sizes */
+        @media (max-width: 768px) {
+            .material-btn {
+                min-height: 56px;
+            }
+        }
+    </style>
+</head>
+<body class="theme-transition">
+
+    <!-- Custom Cursor -->
+    <div class="custom-cursor" id="id-cursor"></div>
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="fixed w-full z-50 px-4 sm:px-6 py-4 sm:py-6 lg:px-12 flex justify-between items-center mix-blend-difference text-white">
+        <a href="#" class="font-display font-extrabold text-xl sm:text-2xl tracking-tighter uppercase">M.Brut</a>
+        
+        <nav class="hidden md:flex items-center space-x-6 lg:space-x-12 text-xs uppercase tracking-[0.2em]">
+            <a href="#manifeste" class="hover:text-amber-500 transition-colors">Manifeste</a>
+            <a href="#collections" class="hover:text-amber-500 transition-colors">Collection 01</a>
+            <a href="#atelier" class="hover:text-amber-500 transition-colors">L'Atelier</a>
+            <a href="#studio" class="hover:text-amber-500 text-amber-500 border border-amber-500/30 px-4 lg:px-5 py-2 hover:bg-white hover:text-black transition-all">Le Studio Privé</a>
+        </nav>
+
+        <button id="menu-btn" class="md:hidden focus:outline-none relative z-[60] p-2 -mr-2" aria-label="Menu de navigation">
+            <span class="block w-6 h-px bg-white mb-2 transition-all duration-300 origin-center" id="line1"></span>
+            <span class="block w-6 h-px bg-white transition-all duration-300 origin-center" id="line2"></span>
+        </button>
+    </header>
+
+    <!-- MOBILE MENU OVERLAY -->
+    <div id="mobile-menu" class="fixed inset-0 bg-[#121311] z-40 translate-x-full flex flex-col justify-center px-8 sm:px-12">
+        <div class="flex flex-col space-y-6 sm:space-y-8 font-display text-2xl sm:text-3xl md:text-4xl text-white font-bold uppercase">
+            <a href="#manifeste" class="mobile-link hover:text-amber-500 transition-colors">01. Manifeste</a>
+            <a href="#collections" class="mobile-link hover:text-amber-500 transition-colors">02. Collection 01</a>
+            <a href="#atelier" class="mobile-link hover:text-amber-500 transition-colors">03. L'Atelier</a>
+            <a href="#studio" class="mobile-link text-amber-500 hover:text-amber-400 transition-colors">04. Studio Privé</a>
+        </div>
+        <div class="mt-12 pt-8 border-t border-stone-800">
+            <p class="text-stone-500 text-sm">Atelier n°7, Villa de l'Ermitage<br>75020 Paris, France</p>
+            <p class="text-stone-400 text-sm mt-3">+33 (0)1 80 40 20 00</p>
+        </div>
+    </div>
+
+    <!-- SECTION 1 : HERO -->
+    <section class="min-h-screen pt-24 sm:pt-32 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-12 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center relative">
+        <!-- Background decorative text -->
+        <div class="absolute top-16 sm:top-20 right-4 sm:right-10 hero-bg-text font-display font-black text-stone-200/30 select-none pointer-events-none uppercase tracking-tighter z-0 overflow-hidden max-w-full">
+            Brut
+        </div>
+
+        <div class="lg:col-span-6 z-10" data-aos="fade-right" data-aos-duration="1200">
+            <span class="text-amber-700 uppercase tracking-[0.2em] sm:tracking-[0.3em] text-[10px] sm:text-xs font-semibold block mb-4 sm:mb-6">Édition Limitée • Façonné à la main</span>
+            <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-display font-extrabold uppercase leading-none mb-6 sm:mb-8 tracking-tighter">
+                La beauté <br>
+                <span class="text-outline">de l'imparfait.</span>
+            </h1>
+            <p class="font-serif-luxury text-lg sm:text-xl md:text-2xl text-stone-600 leading-relaxed max-w-xl mb-8 sm:mb-12">
+                Sculptures à fleur de peau, nées de la fusion entre le métal en fusion et l'accident créatif. Notre or n'est pas poli, il est vivant.
+            </p>
+            <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-8">
+                <a href="#collections" class="bg-stone-900 text-white font-display uppercase tracking-widest text-xs px-6 sm:px-8 py-4 sm:py-5 hover:bg-amber-600 transition-colors duration-300 text-center w-full sm:w-auto">
+                    Explorer la matière
+                </a>
+                <div class="flex items-center gap-4">
+                    <span class="hidden sm:inline-block h-px w-16 bg-stone-400"></span>
+                    <a href="#studio" class="font-display uppercase tracking-widest text-xs text-stone-900 hover:text-amber-700 transition-colors">
+                        Sur-Mesure
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="lg:col-span-6 relative flex justify-center z-10 mt-8 lg:mt-0" data-aos="fade-left" data-aos-duration="1200" data-aos-delay="200">
+            <div class="w-full sm:w-4/5 aspect-[3/4] overflow-hidden relative shadow-2xl">
+                <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&q=80&w=1000" alt="Bijou d'art porté sur peau" class="w-full h-full object-cover grayscale hover:scale-105 transition-transform duration-1000">
+                <div class="absolute inset-0 bg-amber-900/10 mix-blend-overlay"></div>
+            </div>
+            
+            <!-- Overlapping card -->
+            <div class="absolute -bottom-6 sm:-bottom-10 left-0 sm:-left-6 bg-white p-4 sm:p-6 shadow-xl border border-stone-100 max-w-[200px] sm:max-w-xs hidden sm:block">
+                <span class="font-display text-xs text-amber-600 block mb-2 font-bold">[ Ébauche n°12 ]</span>
+                <p class="font-serif-luxury text-xs sm:text-sm text-stone-700">"Laisser le feu dessiner le contour du métal sans l'intervention contraignante du moule."</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2 : LE MANIFESTE -->
+    <section id="manifeste" class="bg-[#121311] text-white py-20 sm:py-28 lg:py-32 px-4 sm:px-6 lg:px-12 relative overflow-hidden">
+        <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+            
+            <div class="lg:col-span-5" data-aos="fade-up">
+                <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold uppercase tracking-tight mb-6 sm:mb-8">
+                    Le métal a <br><span class="text-amber-500">une mémoire.</span>
+                </h2>
+                <div class="space-y-4 sm:space-y-6 text-stone-400 font-light leading-loose text-sm">
+                    <p>
+                        À contre-courant de la joaillerie traditionnelle lissée et calibrée par ordinateur, Maison Brut réhabilite l'empreinte humaine, l'aspérité, l'entaille. 
+                    </p>
+                    <p>
+                        Chaque bague, chaque bracelet est fondu selon la technique du sablage volcanique, capturant le grain de la roche noire lors du refroidissement du métal. Aucune pièce n'est identique.
+                    </p>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 grid grid-cols-12 gap-3 sm:gap-4 items-end" data-aos="fade-up" data-aos-delay="200">
+                <div class="col-span-8 overflow-hidden aspect-video relative">
+                    <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80&w=1000" alt="Métal liquide en fusion" class="w-full h-full object-cover">
+                </div>
+                <div class="col-span-4 overflow-hidden aspect-square bg-stone-900 flex flex-col justify-center p-3 sm:p-6 border border-stone-800">
+                    <span class="font-display text-2xl sm:text-4xl text-amber-500 font-bold block mb-1 sm:mb-2">12</span>
+                    <span class="text-[8px] sm:text-[10px] uppercase tracking-widest text-stone-400 leading-tight">Pièces uniques par an</span>
+                </div>
+                <div class="col-span-12 text-right mt-2 sm:mt-4">
+                    <span class="font-serif-luxury text-stone-500 italic text-xs sm:text-base">Fusion de l'Or recyclé à 1064°C dans notre atelier parisien.</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION 3 : LA GALERIE ÉDITORIALE -->
+    <section id="collections" class="py-20 sm:py-28 lg:py-32 px-4 sm:px-6 lg:px-12 bg-stone-50">
+        <div class="max-w-7xl mx-auto">
+            
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-16 lg:mb-24 gap-4 sm:gap-6">
+                <div>
+                    <span class="text-amber-700 uppercase tracking-widest text-xs block mb-3 sm:mb-4">Matières d'Origine</span>
+                    <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold uppercase tracking-tighter">Collection 01: Érosion</h2>
+                </div>
+                <p class="font-serif-luxury text-base sm:text-lg text-stone-500 max-w-sm">
+                    Des gemmes sauvages encapsulées dans de l'or brossé par l'acide et l'eau de mer.
+                </p>
+            </div>
+
+            <!-- Product Grid -->
+            <div class="grid sm:grid-cols-2 md:grid-cols-12 gap-8 sm:gap-10 lg:gap-16 items-start">
+                
+                <!-- Produit 1 -->
+                <div class="sm:col-span-1 md:col-span-7 group cursor-pointer" data-aos="fade-up">
+                    <div class="overflow-hidden bg-stone-200 aspect-[4/5] mb-4 sm:mb-6 relative">
+                        <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&q=80&w=1000" alt="Bague Érosion en or brut" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-700 grayscale hover:grayscale-0">
+                        <div class="absolute top-4 sm:top-6 left-4 sm:left-6 bg-stone-900 text-white text-[9px] sm:text-[10px] uppercase tracking-widest px-2 sm:px-3 py-1">Édition 1/1</div>
+                    </div>
+                    <div class="flex flex-col sm:flex-row justify-between items-start gap-2">
+                        <div>
+                            <span class="text-[10px] sm:text-xs text-stone-400 uppercase tracking-widest font-mono">Art. 091_E</span>
+                            <h3 class="font-display text-xl sm:text-2xl font-bold uppercase mt-1">L'Alliance Tellurique</h3>
+                        </div>
+                        <div class="sm:text-right">
+                            <span class="font-serif-luxury text-lg sm:text-xl block text-amber-800">2 400 €</span>
+                            <span class="text-[9px] uppercase tracking-wider text-stone-400">Or brut 18k & Diamant noir</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produit 2 -->
+                <div class="sm:col-span-1 md:col-span-5 md:mt-24 group cursor-pointer" data-aos="fade-up" data-aos-delay="200">
+                    <div class="overflow-hidden bg-stone-200 aspect-square mb-4 sm:mb-6 relative">
+                        <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&q=80&w=1000" alt="Boucles d'oreilles oxydées" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-700 grayscale hover:grayscale-0">
+                    </div>
+                    <div class="flex flex-col sm:flex-row justify-between items-start gap-2">
+                        <div>
+                            <span class="text-[10px] sm:text-xs text-stone-400 uppercase tracking-widest font-mono">Art. 042_O</span>
+                            <h3 class="font-display text-xl sm:text-2xl font-bold uppercase mt-1">Gouttes Volcaniques</h3>
+                        </div>
+                        <div class="sm:text-right">
+                            <span class="font-serif-luxury text-lg sm:text-xl block text-amber-800">1 850 €</span>
+                            <span class="text-[9px] uppercase tracking-wider text-stone-400">Bronze fossile & Émeraude</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produit 3 -->
+                <div class="sm:col-span-1 md:col-span-4 group cursor-pointer" data-aos="fade-up">
+                    <div class="overflow-hidden bg-stone-200 aspect-[3/4] mb-4 sm:mb-6 relative">
+                        <img src="https://images.unsplash.com/photo-1599643477877-530eb83abc8e?auto=format&fit=crop&q=80&w=1000" alt="Pendentif sculpture en cendres d'or" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-700 grayscale hover:grayscale-0">
+                    </div>
+                    <div>
+                        <span class="text-[10px] sm:text-xs text-stone-400 uppercase tracking-widest font-mono">Art. 108_S</span>
+                        <h3 class="font-display text-xl sm:text-2xl font-bold uppercase mt-1">Le Torse de Cendre</h3>
+                        <p class="font-serif-luxury text-amber-800 mt-2 text-lg sm:text-xl">3 100 €</p>
+                    </div>
+                </div>
+
+                <!-- Citation -->
+                <div class="sm:col-span-1 md:col-span-8 self-center lg:pl-8 xl:pl-16 mt-4 md:mt-0" data-aos="fade-left">
+                    <span class="text-3xl sm:text-4xl lg:text-5xl xl:text-7xl font-serif-luxury italic text-stone-300 block mb-6 sm:mb-8 leading-tight">"L'or n'a pas besoin de briller pour régner."</span>
+                    <p class="text-stone-500 font-light leading-relaxed max-w-md mb-6 sm:mb-8 text-sm sm:text-base">
+                        Chaque gemme que nous incrustons conserve sa forme cristalline originelle. Pas de taille d'usine, uniquement la géométrie brute décidée par la nature il y a des millions d'années.
+                    </p>
+                    <a href="#studio" class="inline-flex items-center space-x-4 group text-xs font-display uppercase tracking-widest hover:text-amber-700 transition-colors">
+                        <span>Créer un bijou sur-mesure</span>
+                        <span class="w-10 h-px bg-stone-900 group-hover:bg-amber-700 group-hover:w-16 transition-all"></span>
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION 4 : LE LAB INTERACTIF -->
+    <section id="atelier" class="py-20 sm:py-28 lg:py-32 px-4 sm:px-6 lg:px-12 bg-stone-900 text-white overflow-hidden relative">
+        <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+            
+            <div>
+                <span class="text-amber-500 uppercase tracking-widest text-xs block mb-3 sm:mb-4">Le Lab Expérimental</span>
+                <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold uppercase mb-6 sm:mb-8">
+                    Choisissez votre <br><span class="text-outline" style="-webkit-text-stroke-color: var(--light);">texture d'or.</span>
+                </h2>
+                <p class="text-stone-400 font-light leading-relaxed mb-8 sm:mb-12 text-sm sm:text-base">
+                    Cliquez sur les finitions ci-dessous pour apprécier le comportement de la lumière sur nos différentes techniques de forge brevetées.
+                </p>
+
+                <!-- Material Buttons -->
+                <div class="space-y-3 sm:space-y-4">
+                    <button class="material-btn active w-full text-left p-4 sm:p-6 border border-amber-500/30 flex justify-between items-center transition-all duration-300 group hover:bg-stone-800" data-img="https://images.unsplash.com/photo-1605721911519-3dfeb3be25e7?auto=format&fit=crop&q=80&w=1000" data-desc="Or jaune 18k texturé à l'empreinte de roche volcanique brute.">
+                        <span class="font-display text-sm sm:text-base lg:text-lg uppercase tracking-wider group-hover:text-amber-400 transition-colors pr-4">01. Or Fusion Volcanique</span>
+                        <span class="text-amber-500 font-mono flex-shrink-0">→</span>
+                    </button>
+                    
+                    <button class="material-btn w-full text-left p-4 sm:p-6 border border-stone-800 flex justify-between items-center transition-all duration-300 group hover:bg-stone-800" data-img="https://images.unsplash.com/photo-1509281373149-e957c6296406?auto=format&fit=crop&q=80&w=1000" data-desc="Traitement de l'or blanc à l'acide nitrique pour créer des crevasses lunaires d'une matité absolue.">
+                        <span class="font-display text-sm sm:text-base lg:text-lg uppercase tracking-wider group-hover:text-amber-400 transition-colors pr-4">02. Or Blanc Lunaire</span>
+                        <span class="text-amber-500 font-mono flex-shrink-0">→</span>
+                    </button>
+                    
+                    <button class="material-btn w-full text-left p-4 sm:p-6 border border-stone-800 flex justify-between items-center transition-all duration-300 group hover:bg-stone-800" data-img="https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?auto=format&fit=crop&q=80&w=1000" data-desc="Or rouge 18k martelé à froid à l'aide d'outils en fer forgé du XIXe siècle pour un aspect d'écorce organique.">
+                        <span class="font-display text-sm sm:text-base lg:text-lg uppercase tracking-wider group-hover:text-amber-400 transition-colors pr-4">03. Or Rouge Écorce</span>
+                        <span class="text-amber-500 font-mono flex-shrink-0">→</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Display Area -->
+            <div class="relative flex flex-col items-center mt-8 lg:mt-0">
+                <div class="w-full aspect-square overflow-hidden border border-stone-800 relative">
+                    <img id="material-display-img" src="https://images.unsplash.com/photo-1605721911519-3dfeb3be25e7?auto=format&fit=crop&q=80&w=1000" alt="Texture or fusion volcanique" class="w-full h-full object-cover">
+                </div>
+                <div class="mt-6 sm:mt-8 bg-stone-800/50 p-4 sm:p-6 border-l-2 border-amber-500 w-full">
+                    <p id="material-display-desc" class="font-serif-luxury text-stone-300 italic text-sm sm:text-base">
+                        Or jaune 18k texturé à l'empreinte de roche volcanique brute.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION 5 : LE STUDIO PRIVÉ -->
+    <section id="studio" class="py-20 sm:py-28 lg:py-32 px-4 sm:px-6 lg:px-12 max-w-4xl mx-auto">
+        <div class="text-center mb-12 sm:mb-16 lg:mb-20" data-aos="zoom-in">
+            <span class="text-amber-700 uppercase tracking-[0.2em] text-[10px] sm:text-xs font-semibold block mb-3 sm:mb-4">Consultation Exclusive</span>
+            <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold uppercase mb-4 sm:mb-6">Le Rituel d'Empreinte</h2>
+            <p class="font-serif-luxury text-lg sm:text-xl text-stone-500 max-w-xl mx-auto">
+                Entrez en contact avec notre maître artisan pour concevoir une pièce unique moulée directement selon vos mesures.
+            </p>
+        </div>
+
+        <form class="space-y-6 sm:space-y-8" data-aos="fade-up">
+            <div class="grid sm:grid-cols-2 gap-6 sm:gap-8">
+                <div class="relative">
+                    <input type="text" placeholder="Votre nom complet" class="w-full bg-transparent border-b border-stone-300 py-3 sm:py-4 focus:outline-none focus:border-amber-600 font-light transition-colors placeholder-stone-400 text-sm sm:text-base">
+                </div>
+                <div class="relative">
+                    <input type="email" placeholder="Adresse email" class="w-full bg-transparent border-b border-stone-300 py-3 sm:py-4 focus:outline-none focus:border-amber-600 font-light transition-colors placeholder-stone-400 text-sm sm:text-base">
+                </div>
+            </div>
+
+            <div class="relative">
+                <select class="w-full bg-transparent border-b border-stone-300 py-3 sm:py-4 focus:outline-none focus:border-amber-600 font-light text-stone-600 text-sm sm:text-base">
+                    <option class="text-stone-900">Intention : Alliance Personnalisée</option>
+                    <option class="text-stone-900">Intention : Sculpture de Cou / Pendentif</option>
+                    <option class="text-stone-900">Intention : Restauration de Gemme de Famille</option>
+                </select>
+            </div>
+
+            <div class="relative">
+                <textarea rows="4" placeholder="Décrivez votre vision ou l'événement associé (naissance, union, mémoire)..." class="w-full bg-transparent border-b border-stone-300 py-3 sm:py-4 focus:outline-none focus:border-amber-600 font-light transition-colors placeholder-stone-400 resize-none text-sm sm:text-base"></textarea>
+            </div>
+
+            <div class="text-center pt-4 sm:pt-8">
+                <button type="submit" class="bg-stone-900 text-white font-display uppercase tracking-widest text-xs px-8 sm:px-12 py-4 sm:py-5 hover:bg-amber-600 transition-colors duration-300 w-full sm:w-auto">
+                    Solliciter un rendez-vous secret
+                </button>
+            </div>
+        </form>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#121311] text-white pt-16 sm:pt-20 lg:pt-24 pb-8 sm:pb-12 px-4 sm:px-6 lg:px-12 border-t border-stone-800">
+        <div class="max-w-7xl mx-auto grid sm:grid-cols-2 md:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-start mb-12 sm:mb-16 lg:mb-20">
+            
+            <div class="sm:col-span-2 md:col-span-5">
+                <h3 class="font-display text-3xl sm:text-4xl font-black uppercase tracking-tighter mb-4 sm:mb-6">Maison Brut</h3>
+                <p class="text-stone-500 font-light leading-relaxed max-w-sm text-sm mb-4 sm:mb-6">
+                    Maison d'orfèvrerie sculpturale contemporaine. Nous coulons nos métaux à l'atelier parisien de la friche créative de Belleville.
+                </p>
+                <div class="flex flex-wrap gap-2 sm:gap-4 text-xs tracking-widest uppercase text-stone-400">
+                    <a href="#" class="hover:text-white transition-colors">Instagram</a>
+                    <span>•</span>
+                    <a href="#" class="hover:text-white transition-colors">Vimeo</a>
+                </div>
+            </div>
+
+            <div class="md:col-span-3">
+                <h4 class="font-display text-xs uppercase tracking-[0.2em] text-amber-500 mb-4 sm:mb-6">La Forge</h4>
+                <p class="text-stone-400 font-light text-sm leading-loose">
+                    Atelier n°7, Villa de l'Ermitage<br>
+                    75020 Paris, France
+                </p>
+                <p class="text-stone-500 text-sm mt-3 sm:mt-4">+33 (0)1 80 40 20 00</p>
+            </div>
+
+            <div class="md:col-span-4">
+                <h4 class="font-display text-xs uppercase tracking-[0.2em] text-amber-500 mb-4 sm:mb-6">Inscriptions Privées</h4>
+                <p class="text-stone-400 font-light text-sm mb-4 sm:mb-6">Recevez les annonces de nos lancements de pièces uniques avant leur publication.</p>
+                <div class="flex">
+                    <input type="email" placeholder="Votre mail" class="bg-stone-800 border-none px-3 sm:px-4 py-3 text-sm text-white focus:outline-none focus:ring-1 focus:ring-amber-500 w-full min-w-0">
+                    <button class="bg-amber-600 px-4 sm:px-6 py-3 hover:bg-amber-500 transition-colors font-display text-xs uppercase flex-shrink-0">Ok</button>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="max-w-7xl mx-auto pt-6 sm:pt-8 border-t border-stone-800 flex flex-col sm:flex-row justify-between items-center gap-3 sm:gap-4 text-[9px] sm:text-[10px] text-stone-600 uppercase tracking-widest">
+            <span class="text-center sm:text-left">© 2026 Maison Brut. Réalisé avec rigueur et liberté.</span>
+            <div class="flex gap-3 sm:gap-4">
+                <a href="#" class="hover:text-white transition-colors">Mentions Légales</a>
+                <a href="#" class="hover:text-white transition-colors">Confidentialité</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            easing: 'ease-out-cubic',
+            disable: function() {
+                return window.innerWidth < 640;
+            }
+        });
+
+        // MOBILE MENU
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const line1 = document.getElementById('line1');
+        const line2 = document.getElementById('line2');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        let menuOpen = false;
+
+        function toggleMenu() {
+            menuOpen = !menuOpen;
+            mobileMenu.classList.toggle('translate-x-full');
+
+            if (menuOpen) {
+                line1.style.transform = 'rotate(45deg) translateY(5px)';
+                line2.style.transform = 'rotate(-45deg) translateY(-5px)';
+                document.body.style.overflow = 'hidden';
+            } else {
+                line1.style.transform = 'none';
+                line2.style.transform = 'none';
+                document.body.style.overflow = '';
+            }
+        }
+
+        menuBtn.addEventListener('click', toggleMenu);
+        mobileLinks.forEach(link => link.addEventListener('click', () => {
+            if (menuOpen) toggleMenu();
+        }));
+
+        // CUSTOM CURSOR (desktop only)
+        const cursor = document.getElementById('id-cursor');
+        if (cursor && window.innerWidth >= 1024) {
+            document.addEventListener('mousemove', (e) => {
+                cursor.style.left = e.clientX + 'px';
+                cursor.style.top = e.clientY + 'px';
+            });
+
+            const hoverables = document.querySelectorAll('a, button, select, input, textarea');
+            hoverables.forEach(el => {
+                el.addEventListener('mouseenter', () => {
+                    cursor.style.width = '40px';
+                    cursor.style.height = '40px';
+                    cursor.style.backgroundColor = 'rgba(184, 142, 98, 0.1)';
+                });
+                el.addEventListener('mouseleave', () => {
+                    cursor.style.width = '20px';
+                    cursor.style.height = '20px';
+                    cursor.style.backgroundColor = 'transparent';
+                });
+            });
+        }
+
+        // MATERIAL SELECTOR
+        const buttons = document.querySelectorAll('.material-btn');
+        const displayImg = document.getElementById('material-display-img');
+        const displayDesc = document.getElementById('material-display-desc');
+
+        buttons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                buttons.forEach(b => {
+                    b.classList.remove('active');
+                    b.style.borderColor = '';
+                    b.classList.add('border-stone-800');
+                    b.classList.remove('border-amber-500/30');
+                });
+
+                btn.classList.add('active');
+                btn.classList.remove('border-stone-800');
+                btn.classList.add('border-amber-500/30');
+
+                const newImg = btn.getAttribute('data-img');
+                const newDesc = btn.getAttribute('data-desc');
+
+                displayImg.style.opacity = '0';
+                displayImg.style.transform = 'scale(0.95)';
+                
+                setTimeout(() => {
+                    displayImg.setAttribute('src', newImg);
+                    displayImg.setAttribute('alt', newDesc);
+                    displayDesc.textContent = newDesc;
+                    displayImg.style.opacity = '1';
+                    displayImg.style.transform = 'scale(1)';
+                }, 350);
+            });
+        });
+
+        // SMOOTH SCROLL for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        const offset = 80;
+                        const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+                        window.scrollTo({ top, behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+
+        // Resize listener to re-enable AOS on larger screens
+        let prevWidth = window.innerWidth;
+        window.addEventListener('resize', () => {
+            if (prevWidth < 640 && window.innerWidth >= 640) {
+                AOS.refresh();
+            }
+            prevWidth = window.innerWidth;
+
+            // Close mobile menu on resize to desktop
+            if (window.innerWidth >= 768 && menuOpen) {
+                toggleMenu();
+            }
+        });
+    </script>
+</body>
+</html>
